@@ -1,0 +1,56 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+class Solution {
+private:
+    // Compute the Z array for the combined string
+    vector<int> computeZarray(string s) {
+        int n = s.size(); // size of string
+    
+        vector<int> Z(n, 0); // Z-array
+        
+        // For every character
+        for(int i=1; i < n; i++) {
+            // Increment Z[i] till the characters matches with the prefix
+            while(i + Z[i] < n && s[i + Z[i]] == s[Z[i]]) Z[i]++;
+        }
+        
+        return Z; // Return the computed Z-array
+    }
+    
+public:
+    // Function to find all indices of pattern in text
+    vector<int> search(string text, string pattern)   {
+        string s = pattern + '$' + text; // Combined string
+        
+        // Function call to find the Z array for the combined string
+        vector<int> Z = computeZarray(s);
+        
+        // Length of pattern and text
+        int n = text.size(), m = pattern.size();
+        
+        // To store the result
+        vector<int> ans;
+        
+        // Iterate on the combined string after the delimiter
+        for(int i = m+1; i < s.size(); i++) {
+            if(Z[i] == m) ans.push_back(i - (m + 1));
+        }
+        
+        return ans;
+    }
+};
+
+int main() {
+    string text = "xyzabxyzabxyz";
+    string pattern = "xyz";
+    
+    // Creating an instance of the solution class
+    Solution sol;
+    
+    // Function call to find all indices of pattern in text
+    vector<int> ans = sol.search(text, pattern);
+    
+    for(auto ind : ans) cout << ind << " ";
+    return 0;
+}

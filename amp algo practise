@@ -1,0 +1,44 @@
+class Solution {
+private:
+    // Compute the Longest prefix suffix array for the combined string
+    vector<int> computeLPS(string s) {
+        int n = s.size(); // size of string
+        
+        // To store the longest prefix suffix
+        vector<int> LPS(n, 0);
+        
+        // Iterate on the string
+        for(int i=1; i < n; i++) {
+            
+            // For all possible lengths
+            for(int len = 1; len < i; len++) {
+                if(s.substr(0, len) == s.substr(i-len+1, len))
+                    LPS[i] = len;
+            }
+        }
+        
+        return LPS; // Return the computed LPS array
+    }
+    
+public:
+    // Function to find all indices of pattern in text
+    vector<int> search(string pattern, string text)   {
+        string s = pattern + '$' + text; // Combined string
+        
+        // Function call to find the Z array for the combined string
+        vector<int> LPS = computeLPS(s);
+        
+        // Length of pattern and text
+        int n = text.size(), m = pattern.size();
+        
+        // To store the result
+        vector<int> ans;
+        
+        // Iterate on the combined string after the delimiter
+        for(int i = m+1; i < s.size(); i++) {
+            if(LPS[i] == m) ans.push_back(i - 2*m);
+        }
+        
+        return ans;
+    }
+};
